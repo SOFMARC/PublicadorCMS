@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicador CABESP - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="~/css/publicador.css" rel="stylesheet">
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar bg-dark text-white p-3">
+            <div class="sidebar-header mb-4">
+                <h4><i class="fas fa-newspaper me-2"></i>Publicador</h4>
+                <small class="text-muted">Sistema de Publicação CABESP</small>
+            </div>
+
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white active" href="/Dashboard">
+                        <i class="fas fa-home me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Publicacao">
+                        <i class="fas fa-file-alt me-2"></i>Publicações
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Banner">
+                        <i class="fas fa-images me-2"></i>Banners
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Email">
+                        <i class="fas fa-envelope me-2"></i>Emails
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Metricas">
+                        <i class="fas fa-chart-bar me-2"></i>Relatórios
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Configuracao">
+                        <i class="fas fa-cog me-2"></i>Configurações
+                    </a>
+                </li>
+            </ul>
+
+            <div class="mt-auto pt-3">
+                <hr class="text-white">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-user-circle me-2"></i>
+                    <div>
+                        <small class="d-block">Usuário Logado</small>
+                        <a href="/Login/Logout" class="text-white-50 small">Sair</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content flex-grow-1">
+            <!-- Header -->
+            <header class="bg-white shadow-sm p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="mb-0">Dashboard</h2>
+                    <div class="d-flex align-items-center">
+                        <span class="me-3 text-muted">
+                            <i class="fas fa-calendar me-1"></i>
+                            <span id="currentDate"></span>
+                        </span>
+                        <button class="btn btn-primary" onclick="location.href='/Publicacao/Criar'">
+                            <i class="fas fa-plus me-1"></i>Nova Publicação
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="container-fluid">
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 class="card-title" id="totalPublicacoes">0</h4>
+                                        <p class="card-text">Total de Publicações</p>
+                                    </div>
+                                    <i class="fas fa-file-alt fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 class="card-title" id="publicacoesPublicadas">0</h4>
+                                        <p class="card-text">Publicadas</p>
+                                    </div>
+                                    <i class="fas fa-check-circle fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 class="card-title" id="bannersAtivos">0</h4>
+                                        <p class="card-text">Banners Ativos</p>
+                                    </div>
+                                    <i class="fas fa-images fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 class="card-title" id="acessosHoje">0</h4>
+                                        <p class="card-text">Acessos Hoje</p>
+                                    </div>
+                                    <i class="fas fa-eye fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Publicações Recentes</h5>
+                                <a href="/Publicacao" class="btn btn-sm btn-outline-primary">Ver Todas</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Título</th>
+                                                <th>Tipo</th>
+                                                <th>Status</th>
+                                                <th>Data</th>
+                                                <th>Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="publicacoesRecentes">
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted">
+                                                    <i class="fas fa-spinner fa-spin me-2"></i>Carregando...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Ações Rápidas</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary" onclick="location.href='/Publicacao/Criar'">
+                                        <i class="fas fa-plus me-2"></i>Nova Publicação
+                                    </button>
+                                    <button class="btn btn-success" onclick="location.href='/Banner/Criar'">
+                                        <i class="fas fa-image me-2"></i>Novo Banner
+                                    </button>
+                                    <button class="btn btn-info" onclick="location.href='/Email'">
+                                        <i class="fas fa-envelope me-2"></i>Enviar Email
+                                    </button>
+                                    <button class="btn btn-warning" onclick="location.href='/Metricas'">
+                                        <i class="fas fa-chart-line me-2"></i>Ver Relatórios
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5 class="mb-0">Publicações Agendadas</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="publicacoesAgendadas">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>Carregando...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/dashboard.js"></script>
+</body>
+</html>
+

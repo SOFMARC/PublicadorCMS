@@ -1,0 +1,50 @@
+﻿
+.page-sidebar .page-sidebar-menu > li.heading > h3 {
+    font-family: "Open Sans", Arial, Helvetica, sans-serif !important;
+    /*color: #228B22;*/
+    color: #333333;
+}
+
+.page-sidebar .page-sidebar-menu > li.active > a {
+    font-family: "Open Sans", Arial, Helvetica, sans-serif !important;
+    /*color: #5b9bd1*/
+    color: #039296;
+    border-left-color: #039296 !important;
+}
+
+    .page-sidebar .page-sidebar-menu > li.active > a > i[class*="icon-"] {
+        color: #039296;
+    }
+
+
+.page-sidebar .page-sidebar-menu > li > a {
+    font-family: "Open Sans", Arial, Helvetica, sans-serif !important;
+    color: #52565f;
+}
+
+    .page-sidebar .page-sidebar-menu > li > a > i[class*="icon-"] {
+        color: #52565f;
+    }
+
+.page-sidebar .page-sidebar-menu > li:hover > a {
+    color: #2e8f8f;
+    /* #228B47 */
+    /* #3CB371 */
+    /* #67C691 */
+}
+
+.page-sidebar .page-sidebar-menu > li.active.open > a, .page-sidebar .page-sidebar-menu > li.active > a, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu > li.active.open > a, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu > li.active > a {
+    color: #52565f;
+}
+
+.page-sidebar .page-sidebar-menu .sub-menu > li.active > a, .page-sidebar .page-sidebar-menu .sub-menu > li.open > a, .page-sidebar .page-sidebar-menu .sub-menu > li:hover > a, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .sub-menu > li.active > a, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .sub-menu > li.open > a, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .sub-menu > li:hover > a {
+    color: #2e8f8f;
+}
+
+.page-sidebar .page-sidebar-menu .sub-menu > li > a, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .sub-menu > li > a {
+    color: #52565f;
+}
+
+.page-sidebar .page-sidebar-menu .sub-menu > li.active > a > i, .page-sidebar .page-sidebar-menu .sub-menu > li.open > a > i, .page-sidebar .page-sidebar-menu .sub-menu > li:hover > a > i, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .sub-menu > li.active > a > i, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .sub-menu > li.open > a > i, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .sub-menu > li:hover > a > i {
+    color: #039296;
+}

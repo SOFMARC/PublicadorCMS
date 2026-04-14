@@ -1,0 +1,53 @@
+﻿@model Cabesp.Publicador.Web.ViewModels.ErrorVm
+@{
+    ViewData["Title"] = "Erro inesperado!";
+}
+@section PortalHead {
+    <link href="~/assets/pages/css/error.min.css" rel="stylesheet" type="text/css">
+}
+<div class="page-container">
+    <div class="page-content-wrapper">
+        <div class="page-content" style="margin-top:100px;margin-bottom:100px;margin-left:-250px;">
+            <div class="row">
+                <div class="col-md-12 page-500">
+                    <div class="number font-red-mint" style="vertical-align:top;padding-top: 40px;">
+                        <i class="fa fa-times-circle"></i>
+                    </div>
+                    <div class="details">
+                        <h3><b>Erro inesperado!</b></h3>
+                        <p>
+                            Houve um erro no processamento.
+                        </p>
+                        <p>
+                            <strong>Código:</strong> <code>@Model.RequestId</code>
+                        </p>
+                        <p>
+                            <a href="/" class="btn red-mint btn-outline">Voltar</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            @if (OpcoesAplicacao.Value.Ambiente != Ambiente.Producao && Model.Excecao != null)
+            {
+                <div class="row">
+                    <div class="col-md-12">
+                        <p>
+                            Ambiente: <b>@OpcoesAplicacao.Value.Ambiente</b>
+                        </p>
+                        <p>
+                            Mensagem: <code>@Model.Excecao.Message</code>
+                        </p>
+                        <p>
+                            Tipo: <code>@Model.Excecao.GetType().FullName</code>
+                        </p>
+                        <p>
+                            StackTrace: <pre class="font-blue">@Model.Excecao.StackTrace.ToString()</pre>
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+

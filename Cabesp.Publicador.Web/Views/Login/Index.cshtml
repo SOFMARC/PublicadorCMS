@@ -1,0 +1,54 @@
+﻿@model Cabesp.Publicador.Web.ViewModels.LoginViewModel
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-5 margin-top-40">
+        <form id="frmsolicitacaoRembolso" asp-controller="Login" asp-action="Index" asp-route-returnurl="@ViewBag.ReturnUrl">
+            @Html.AntiForgeryToken()
+            <div class="portlet light bordered">
+                <div class="portlet-title">
+                    <div class="caption bold">
+                        Login
+                    </div>
+                    <div class="tools"> </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-body">
+                        <div asp-validation-summary="All" class="text-danger alert alert-danger">
+                            <button class="close" data-close="alert"></button>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label">Usuário</label>
+                                    <div class="input-icon">
+                                        <i class="fa fa-user"></i>
+                                        <input type="text" class="form-control" asp-for="Username" placeholder="Usuário" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label">Senha</label>
+                                    <div class="input-icon">
+                                        <i class="fa fa-key"></i>
+                                        <input type="password" class="form-control" asp-for="Password" placeholder="Senha" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row margin-top-15">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <button class="btn btn-block verde-cabesp">Entrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+

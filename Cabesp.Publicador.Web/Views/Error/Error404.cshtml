@@ -1,0 +1,41 @@
+﻿@using Microsoft.AspNetCore.Diagnostics;
+@{
+    ViewData["Title"] = "Página não encontrada!";
+
+    // https://andrewlock.net/retrieving-the-path-that-generated-an-error-with-the-statuscodepages-middleware/
+    var urlOriginal =
+        Context.Request.Scheme + "://"
+        + Context.Request.Host
+        + Context.Request.HttpContext.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalPath
+        + Context.Request.HttpContext.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalQueryString;
+}
+
+@{
+    ViewData["Title"] = "Página não encontrada!";
+}
+@section PortalHead {
+    <link href="~/assets/pages/css/error.min.css" rel="stylesheet" type="text/css">
+}
+<div class="page-container">
+    <div class="page-content-wrapper">
+        <div class="page-content" style="margin-top:100px;margin-bottom:100px;margin-left:-250px;">
+            <div class="row">
+                <div class="col-md-12 page-500">
+                    <div class="number font-yellow-gold">
+                        <i class="fa fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="details">
+                        <h3><b>Página não encontrada!</b></h3>
+                        <p>
+                            A página que você está procurando não existe.
+                            <br /><span class="font-yellow-gold">@urlOriginal</span>
+                        </p>
+                        <p>
+                            <a href="/" class="btn yellow-gold btn-outline">Voltar</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

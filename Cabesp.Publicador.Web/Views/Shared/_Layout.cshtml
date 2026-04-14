@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<!--[if IE 8]> <html lang="en" class="ie8 no-js"> <![endif]-->
+<!--[if IE 9]> <html lang="en" class="ie9 no-js"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="pt-br">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+<head>
+    <meta charset="utf-8" />
+    <title>Cabesp | Publicador</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Cabesp - Caixa Beneficiente dos funcionários do Banco do Estado de São Paulo" name="description" />
+    <meta content="Cabesp" name="author" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&amp;subset=all" rel="stylesheet" type="text/css">
+
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    <link href="~/assets/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css" rel="stylesheet" type="text/css" />
+    <!-- END GLOBAL MANDATORY STYLES -->    
+
+    <!-- BEGIN THEME LAYOUT STYLES -->
+    <link href="~/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" type="text/css">
+    <link href="~/assets/global/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+    <link href="~/assets/global/plugins/select2/css/select2-bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="~/assets/global/plugins/jquery-file-upload/css/jquery.fileupload.css" rel="stylesheet" type="text/css">
+    <link href="~/assets/global/plugins/jquery-file-upload/css/jquery.fileupload-ui.css" rel="stylesheet" type="text/css">
+    <!-- BEGIN THEME GLOBAL STYLES -->
+    <link rel="stylesheet" type="text/css" href="~/assets/global/css/components-md.min.css" id="style_components" />
+    <link rel="stylesheet" type="text/css" href="~/assets/global/css/plugins-md.min.css" />
+    <!-- END THEME GLOBAL STYLES -->
+    <link rel="stylesheet" type="text/css" href="~/assets/layouts/layout4/css/layout.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/layouts/layout4/css/themes/default.min.css" id="style_color" />
+    <!-- END THEME LAYOUT STYLES -->
+
+    <link href="~/css/site.min.css" asp-append-version="true" rel="stylesheet" />
+    <link rel="shortcut icon" href="~/favicon.ico" asp-append-version="true">
+
+    <!-- Basic Styles -->
+    @RenderSection("PortalHead", false)
+
+</head>
+<!-- END HEAD -->
+
+<body>
+
+    <partial name="Layout/_Cabecalho" />
+    <!-- BEGIN HEADER & CONTENT DIVIDER -->
+    <div class="clearfix"> </div>
+    <!-- END HEADER & CONTENT DIVIDER -->
+    <!-- BEGIN CONTAINER -->
+    <div class="page-container">
+        <!-- BEGIN SIDEBAR -->
+        @if (!ViewContext.ActionDescriptor.RouteValues.Any(x => new[] { "Login", "Error" }.Contains(x.Value) && x.Key == "controller"))
+        {
+            <partial name="Layout/_MenuLateral" />
+        }
+        <!-- END SIDEBAR -->
+        <!-- BEGIN CONTENT -->
+        <div class="page-content-wrapper">
+            <!-- BEGIN CONTENT BODY -->
+            <div class="page-content">
+                <!-- BEGIN PAGE BASE CONTENT -->
+                @RenderBody()
+                <!-- END PAGE BASE CONTENT -->
+            </div>
+            <!-- END CONTENT BODY -->
+        </div>
+        <!-- END CONTENT -->
+    </div>
+    <!-- END CONTAINER -->
+    <!-- BEGIN FOOTER -->
+    <partial name="Layout/_Rodape" />
+
+    <!-- END FOOTER -->
+    <!--[if lt IE 9]>
+        <script src="~/assets/global/plugins/respond.min.js"></script>
+        <script src="~/assets/global/plugins/excanvas.min.js"></script>
+        <script src="~/assets/global/plugins/ie8.fix.min.js"></script>
+    <![endif]-->
+
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-1.12.4.min.js"
+            asp-fallback-src="~/assets/global/plugins/jquery.min.js"
+            asp-fallback-test="window.jQuery">
+    </script>
+    <script src="https://ajax.aspnetcdn.com/ajax/bootstrap/3.3.7/bootstrap.min.js"
+            asp-fallback-src="~/assets/global/plugins/bootstrap/js/bootstrap.min.js"
+            asp-fallback-test="window.jQuery && window.jQuery.fn && window.jQuery.fn.modal">
+    </script>
+    <script src="~/assets/global/plugins/js.cookie.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js" type="text/javascript" charset="UTF-8"></script>
+    <script src="~/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.pt-BR.min.js" type="text/javascript" charset="UTF-8"></script>
+    <script src="~/assets/global/plugins/select2/js/select2.full.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/select2/js/i18n/pt-BR.js" type="text/javascript"></script>
+    <!-- END CORE PLUGINS -->
+    <!-- BEGIN THEME GLOBAL SCRIPTS -->
+
+    <script src="~/assets/global/scripts/app.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-validation/js/jquery.validate.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-validation/js/additional-methods.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-validation/js/localization/messages_pt_BR.min.js"></script>
+    <script src="~/assets/layouts/layout4/scripts/layout.min.js" type="text/javascript"></script>
+    <script src="~/js/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+    <script src="~/js/mascaras.js" asp-append-version="true"></script>
+    <script src="~/js/validation-mvc.js" asp-append-version="true"></script>
+    <script src="~/js/multifiles/jQuery.MultiFile.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <!-- END THEME GLOBAL SCRIPTS -->
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

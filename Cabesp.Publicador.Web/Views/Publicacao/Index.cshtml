@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicações - Publicador CABESP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="~/css/publicador.css" rel="stylesheet">
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar bg-dark text-white p-3">
+            <div class="sidebar-header mb-4">
+                <h4><i class="fas fa-newspaper me-2"></i>Publicador</h4>
+                <small class="text-muted">Sistema de Publicação CABESP</small>
+            </div>
+
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Dashboard">
+                        <i class="fas fa-home me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white active" href="/Publicacao">
+                        <i class="fas fa-file-alt me-2"></i>Publicações
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Banner">
+                        <i class="fas fa-images me-2"></i>Banners
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Email">
+                        <i class="fas fa-envelope me-2"></i>Emails
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Metricas">
+                        <i class="fas fa-chart-bar me-2"></i>Relatórios
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Configuracao">
+                        <i class="fas fa-cog me-2"></i>Configurações
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content flex-grow-1">
+            <!-- Header -->
+            <header class="bg-white shadow-sm p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="mb-0">Publicações</h2>
+                    <button class="btn btn-primary" onclick="location.href='/Publicacao/Criar'">
+                        <i class="fas fa-plus me-1"></i>Nova Publicação
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="container-fluid">
+                <!-- Filtros -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form id="filtrosForm" class="row g-3">
+                            <div class="col-md-3">
+                                <label for="filtroTitulo" class="form-label">Título</label>
+                                <input type="text" class="form-control" id="filtroTitulo" placeholder="Buscar por título...">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filtroTipo" class="form-label">Tipo</label>
+                                <select class="form-select" id="filtroTipo">
+                                    <option value="">Todos os tipos</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filtroStatus" class="form-label">Status</label>
+                                <select class="form-select" id="filtroStatus">
+                                    <option value="">Todos os status</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filtroDataInicio" class="form-label">Data Início</label>
+                                <input type="date" class="form-control" id="filtroDataInicio">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filtroDataFim" class="form-label">Data Fim</label>
+                                <input type="date" class="form-control" id="filtroDataFim">
+                            </div>
+                            <div class="col-md-1 d-flex align-items-end">
+                                <button type="submit" class="btn btn-outline-primary w-100">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de Publicações -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Lista de Publicações</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="me-3 text-muted" id="totalRegistros">0 registros</span>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary" id="btnVisualizacaoCards" onclick="toggleView('cards')">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                                <button class="btn btn-outline-secondary active" id="btnVisualizacaoTabela" onclick="toggleView('table')">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Loading -->
+                        <div id="loading" class="text-center py-4">
+                            <i class="fas fa-spinner fa-spin fa-2x text-muted"></i>
+                            <p class="text-muted mt-2">Carregando publicações...</p>
+                        </div>
+
+                        <!-- Visualização em Tabela -->
+                        <div id="viewTable" class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Título</th>
+                                        <th>Tipo</th>
+                                        <th>Status</th>
+                                        <th>Visualizações</th>
+                                        <th>Data Criação</th>
+                                        <th>Data Publicação</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="publicacoesTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Visualização em Cards -->
+                        <div id="viewCards" class="row" style="display: none;">
+                        </div>
+
+                        <!-- Paginação -->
+                        <nav aria-label="Paginação" class="mt-4">
+                            <ul class="pagination justify-content-center" id="pagination">
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirmar Ação</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmMessage"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="confirmButton">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Email -->
+    <div class="modal fade" id="emailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Enviar por Email</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="emailForm">
+                        <input type="hidden" id="emailPublicacaoId">
+                        <div class="mb-3">
+                            <label for="emailPara" class="form-label">Para *</label>
+                            <input type="email" class="form-control" id="emailPara" required
+                                   placeholder="destinatario@email.com">
+                            <div class="form-text">Separe múltiplos emails com vírgula</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailCC" class="form-label">CC</label>
+                            <input type="email" class="form-control" id="emailCC"
+                                   placeholder="copia@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailAssunto" class="form-label">Assunto</label>
+                            <input type="text" class="form-control" id="emailAssunto">
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailMensagem" class="form-label">Mensagem Personalizada</label>
+                            <textarea class="form-control" id="emailMensagem" rows="3"
+                                      placeholder="Mensagem adicional (opcional)"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="emailComoLink" checked>
+                                <label class="form-check-label" for="emailComoLink">
+                                    Enviar como link (recomendado)
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="enviarEmail()">
+                        <i class="fas fa-paper-plane me-1"></i>Enviar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/publicacoes.js"></script>
+</body>
+</html>
+

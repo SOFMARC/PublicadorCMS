@@ -1,0 +1,39 @@
+﻿@media (min-width: 992px) {
+    .page-content-wrapper .page-content {
+        padding-top: 0;
+    }
+}
+
+.breadcrumb {
+    padding-bottom: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+    .breadcrumb li a {
+        color: #676767;
+    }
+
+        .breadcrumb li a:hover {
+            color: #2e8f8f !important;
+        }
+
+    .breadcrumb .fa {
+        color: #676767;
+        font-size: 14px;
+        top: 0px;
+    }
+
+.active {
+    color: #039296 !important;
+}
+
+
+.portlet > .portlet-title {
+    margin-bottom: 0;
+}
+
+.portlet.light .portlet-body {
+    padding-top: 2px;
+}

@@ -1,0 +1,319 @@
+﻿body {
+    background-color: #f1f1f1; /* portal */
+    font: 14px/24px 'Roboto', Arial, Helvetica, sans-serif !important;
+}
+
+.loader {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background: url('../images/loading.gif') 50% 50% no-repeat rgb(249,249,249);
+    opacity: .8;
+}
+
+.note.note-info { /* components.css */
+    border-color: #2e8f8f;
+}
+
+a {
+    color: #039296;
+}
+
+    a:hover,
+    a:focus {
+        color: #1e5e5e;
+    }
+
+.page-head .page-title > h1 { /* layout.css */
+    color: #039296;
+}
+
+.scroll-to-top > i { /* layout.css */
+    color: #039296;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+.note {
+    margin: 0 0 0px;
+    padding: 2px 20px 2px 7px;
+    border-left: 5px solid #eee;
+    border-radius: 0 4px 4px 0;
+    font-size: 11px;
+}
+
+/*INICIO - Botao verde*/
+.btn-verdecabesp {
+    background-color: #039296;
+}
+
+.btn.verde-cabesp {
+    color: #FFFFFF;
+    background-color: #039296;
+    border-color: #039296;
+}
+
+    .btn.verde-cabesp:focus {
+        color: #FFFFFF;
+        background-color: #00787a;
+        border-color: #00787a;
+    }
+
+    .btn.verde-cabesp:hover {
+        color: #FFFFFF;
+        background-color: #006466;
+        border-color: #006466;
+    }
+
+    .btn.verde-cabesp:active {
+        color: #FFFFFF;
+        background-color: #039296;
+        border-color: #037276;
+    }
+
+    .btn.verde-cabesp:disabled:hover,
+    .btn.verde-cabesp:disabled:focus,
+    .btn.verde-cabesp:disabled.focus,
+    .btn.verde-cabesp:not(.btn-outline)[disabled]:hover,
+    .btn.verde-cabesp:not(.btn-outline)[disabled]:focus,
+    .btn.verde-cabesp:not(.btn-outline)[disabled].focus,
+    fieldset[disabled] .btn.verde-cabesp:not(.btn-outline):hover,
+    fieldset[disabled] .btn.verde-cabesp:not(.btn-outline):focus,
+    fieldset[disabled] .btn.verde-cabesp:not(.btn-outline).focus {
+        background-color: #1BBC9B;
+        border-color: #1BBC9B;
+    }
+
+    .btn.verde-cabesp:not(.btn-outline) .badge {
+        color: #1BBC9B;
+        background-color: #FFFFFF;
+    }
+
+
+:not(.btn-sm):not(.btn-lg).btn {
+    line-height: 1.43;
+}
+
+/*FIM - Botao verde*/
+@media (min-width: 992px) {
+    .page-sidebar {
+        width: 265px;
+    }
+
+    .page-content-wrapper .page-content {
+        margin-left: 255px;
+    }
+}
+
+.page-sidebar .page-sidebar-menu .sub-menu li > a, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .sub-menu li > a {
+    padding: 9px 1px 9px 15px !important;
+}
+
+.pagination > li > a:hover,
+.pagination > li > span:hover,
+.pagination > li > a:focus,
+.pagination > li > span:focus,
+.pagination > .active > a,
+.pagination > .active > span,
+.pagination > .active > a:hover,
+.pagination > .active > span:hover,
+.pagination > .active > a:focus,
+.pagination > .active > span:focus {
+    background-color: #2e8f8f;
+}
+
+.pagination > li > a,
+.pagination > li > span {
+    color: #5d5d5d;
+}
+
+    .pagination > li > a:hover,
+    .pagination > li > span:hover,
+    .pagination > li > a:focus,
+    .pagination > li > span:focus,
+    .pagination > .active > a,
+    .pagination > .active > span,
+    .pagination > .active > a:hover,
+    .pagination > .active > span:hover,
+    .pagination > .active > a:focus,
+    .pagination > .active > span:focus {
+        color: #fff;
+        border-color: #2e8f8f;
+    }
+
+.padding-right-10 {
+    padding-right: 10px;
+}
+
+.width-150 {
+    width: 150px !important;
+}
+
+.width-100 {
+    width: 100px !important;
+}
+
+.width-300 {
+    width: 300px !important;
+}
+
+.bg-verdeescuro {
+    background-color: #005859;
+}
+
+.bg-verdecabesp {
+    background-color: #039296;
+}
+
+.dataTables_wrapper {
+    position: initial !important;
+}
+
+@media (min-width: 1200px) {
+    .container {
+        width: 1170px;
+    }
+}
+
+
+.top-bar,
+#nav.navbar-default .navbar-nav,
+.camera_caption > div,
+.camera_caption a.btn-secondary,
+.tabs-wrap-2 .nav-tabs > li > a,
+#doctors-filter,
+.about-featured .btn-transparent,
+.news-post .quote,
+.list-style-1 li,
+.cblock-1 li,
+.contact-form .btn,
+.block-404 .btn,
+.book-appointment-box .btn-main,
+.footer-top-bar .btn-black {
+    font-family: 'Roboto', sans-serif;
+}
+
+@media (max-width: 768px) {
+    .breadcrumb {
+        font-size: 12px !important;
+    }
+
+    .portlet.light > .portlet-title > .caption {
+        color: #666;
+        padding: 8px 0;
+    }
+
+    #menumobile {
+        display: block !important;
+        margin-bottom: 10px;
+    }
+}
+
+.dt-center {
+    text-align: center;
+}
+
+.modaltiss {
+    overflow-y: scroll !important;
+    max-height: 500px !important;
+}
+
+
+
+@media (max-width: 767px) {
+    .page-content-wrapper .page-content {
+        padding-top: 5px !important;
+    }
+}
+
+.btn-secondary {
+    background-color: #039296;
+}
+
+    .btn-secondary:hover,
+    .btn-secondary:focus,
+    .btn-secondary:active,
+    .btn-secondary.active {
+        background-color: #006466;
+    }
+
+
+    .btn-secondary,
+    .btn-secondary:hover,
+    .btn-secondary:focus,
+    .btn-secondary:active,
+    .btn-secondary.active {
+        color: #fff;
+    }
+
+.control-label .required {
+    font-size: 13px !important;
+}
+
+.textarea-expandable textarea {
+    height: 34px;
+}
+
+    .textarea-expandable textarea:focus {
+        height: auto;
+    }
+
+.datepicker table tr td.active.active, .datepicker table tr td.active.highlighted.active, .datepicker table tr td.active.highlighted:active, .datepicker table tr td.active.highlighted:hover, .datepicker table tr td.active:active, .datepicker table tr td.active:hover, .open > .dropdown-toggle.datepicker table tr td.active, .open > .dropdown-toggle.datepicker table tr td.active.highlighted {
+    color: #fff !important;
+    background-color: #3071a9 !important;
+    border-color: #285e8e !important;
+}
+
+.spacer-extra-small {
+    height: 10px;
+}
+
+.spacer-small {
+    height: 20px;
+}
+
+.margin-bottom-0 {
+    margin-bottom: 0px;
+}
+
+.block {
+    display: block !important;
+}
+
+
+.header-beneficiarios {
+    background-color: #009496;
+    color: white !important;
+    border-radius: 22px !important;
+}
+
+
+a.header-beneficiarios:link, a.header-beneficiarios:hover, a.header-beneficiarios:active, a.header-beneficiarios:visited {
+    background-color: #009496 !important;
+    color: white !important;
+    border-radius: 22px !important;
+}
+
+@media only screen and (max-width: 750px) {
+
+    .header-beneficiarios {
+        position: initial;
+        display: initial;
+        padding: 9px 12px 8px 12px;
+        margin: 0px 0px 12px 10px;
+        line-height: 50px;
+    }
+
+    a.header-beneficiarios:link, a.header-beneficiarios:hover, a.header-beneficiarios:active, a.header-beneficiarios:visited {
+        position: initial;
+        display: initial;
+        padding: 9px 12px 8px 12px;
+        margin: 0px 0px 12px 10px;
+        line-height: 50px;
+    }
+}

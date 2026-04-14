@@ -1,0 +1,16 @@
+﻿
+        <!-- Top Bar Starts -->
+        <div class="top-bar top-bar-altura">
+            <div class="container">
+                <span class="pull-left">&nbsp;</span>
+                @if (ViewBag.EstaLogado)
+                {
+                <span id="autenticado-sim" class="pull-right">
+                    <span id="nome-usuario" class="top-bar-fonte">@ViewBag.NomeUsuario @(ViewBag.LogadoComoMaster ? $"(Master {ViewBag.Login})" : "")</span>
+                    | <a href="@ViewBag.AlterarSenha">Alterar senha</a>
+                    | <a asp-controller="Home" asp-action="Logout">Sair</a>
+                </span>
+                }
+            </div>
+        </div>
+        <!-- Top Bar Starts -->

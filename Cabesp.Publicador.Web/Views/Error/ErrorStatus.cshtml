@@ -1,0 +1,29 @@
+﻿@model string
+@{
+    ViewData["Title"] = $"Status {Model}";
+}
+@section PortalHead {
+    <link href="~/assets/pages/css/error.min.css" rel="stylesheet" type="text/css">
+}
+<div class="page-container">
+    <div class="page-content-wrapper">
+        <div class="page-content" style="margin-top:100px;margin-left:-250px;">
+            <div class="row">
+                <div class="col-md-12 page-500">
+                    <div class="number font-purple-soft">
+                        <i class="fa fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="details">
+                        <h3 class="font-purple-soft"><b>Status</b></h3>
+                        <p class="font-purple-soft">
+                            @Model!
+                        </p>
+                        <p>
+                            <a href="/" class="btn purple-soft btn-outline">Voltar</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+﻿  @if (ViewData.ContainsKey("Breadcrumb") && (bool)ViewData["Breadcrumb"])
+{
+    <div class="caption bold uppercase">
+        <ul class="page-breadcrumb breadcrumb">
+            <li>
+                <a href="@OpcoesAplicacao.Value.SistemasExternos.SitePortal">Home</a>
+                <i class="fa fa-long-arrow-right"></i>
+            </li>
+            <li>
+                <a href="@OpcoesAplicacao.Value.SistemasExternos.SitePortal/FuncionalidadePa/CredenciadoMenu">Publicador</a>
+                <i class="fa fa-long-arrow-right"></i>
+            </li>
+            <li>
+                <span class="active">@ViewData["Breadcrumb.SecaoAtual"]</span>
+            </li>
+        </ul>
+    </div>
+}  

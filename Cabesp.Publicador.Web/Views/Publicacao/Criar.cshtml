@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Publicação - Publicador CABESP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="~/css/publicador.css" rel="stylesheet">
+    <!-- TinyMCE Editor -->
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar bg-dark text-white p-3">
+            <div class="sidebar-header mb-4">
+                <h4><i class="fas fa-newspaper me-2"></i>Publicador</h4>
+                <small class="text-muted">Sistema de Publicação CABESP</small>
+            </div>
+
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Dashboard">
+                        <i class="fas fa-home me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white active" href="/Publicacao">
+                        <i class="fas fa-file-alt me-2"></i>Publicações
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Banner">
+                        <i class="fas fa-images me-2"></i>Banners
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Email">
+                        <i class="fas fa-envelope me-2"></i>Emails
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Metricas">
+                        <i class="fas fa-chart-bar me-2"></i>Relatórios
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white" href="/Configuracao">
+                        <i class="fas fa-cog me-2"></i>Configurações
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content flex-grow-1">
+            <!-- Header -->
+            <header class="bg-white shadow-sm p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="mb-0">Nova Publicação</h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="/Dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="/Publicacao">Publicações</a></li>
+                                <li class="breadcrumb-item active">Nova Publicação</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary" onclick="salvarRascunho()">
+                            <i class="fas fa-save me-1"></i>Salvar Rascunho
+                        </button>
+                        <button type="button" class="btn btn-info" onclick="visualizarPrevia()">
+                            <i class="fas fa-eye me-1"></i>Pré-visualizar
+                        </button>
+                        <button type="button" class="btn btn-success" onclick="publicar()">
+                            <i class="fas fa-paper-plane me-1"></i>Publicar
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="container-fluid">
+                <form id="publicacaoForm">
+                    <div class="row">
+                        <!-- Conteúdo Principal -->
+                        <div class="col-lg-8">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Conteúdo da Publicação</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="titulo" class="form-label">Título *</label>
+                                        <input type="text" class="form-control form-control-lg" id="titulo"
+                                               placeholder="Digite o título da publicação..." required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="resumo" class="form-label">Resumo</label>
+                                        <textarea class="form-control" id="resumo" rows="3"
+                                                  placeholder="Breve resumo da publicação (opcional)"></textarea>
+                                        <div class="form-text">Máximo 300 caracteres</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="conteudo" class="form-label">Conteúdo *</label>
+                                        <textarea id="conteudo" class="form-control"></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="linkExterno" class="form-label">Link Externo</label>
+                                        <input type="url" class="form-control" id="linkExterno"
+                                               placeholder="https://exemplo.com">
+                                        <div class="form-text">Link para redirecionamento (opcional)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Imagens -->
+                            <div class="card mb-4">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Imagens</h5>
+                                    <button type="button" class="btn btn-sm btn-primary" onclick="abrirUploadImagem()">
+                                        <i class="fas fa-plus me-1"></i>Adicionar Imagem
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <div id="imagensContainer" class="image-gallery">
+                                        <div class="text-center text-muted py-4">
+                                            <i class="fas fa-images fa-3x mb-3"></i>
+                                            <p>Nenhuma imagem adicionada</p>
+                                            <button type="button" class="btn btn-outline-primary" onclick="abrirUploadImagem()">
+                                                Adicionar Primeira Imagem
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="col-lg-4">
+                            <!-- Configurações -->
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Configurações</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="tipoPublicacao" class="form-label">Tipo de Publicação *</label>
+                                        <select class="form-select" id="tipoPublicacao" required>
+                                            <option value="">Selecione o tipo</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="permiteComentarios">
+                                            <label class="form-check-label" for="permiteComentarios">
+                                                Permitir comentários
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Agendamento -->
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Agendamento</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="publicacao"
+                                                   id="publicarAgora" value="agora" checked>
+                                            <label class="form-check-label" for="publicarAgora">
+                                                Publicar agora
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="publicacao"
+                                                   id="agendarPublicacao" value="agendar">
+                                            <label class="form-check-label" for="agendarPublicacao">
+                                                Agendar publicação
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div id="agendamentoContainer" style="display: none;">
+                                        <div class="mb-3">
+                                            <label for="dataAgendamento" class="form-label">Data</label>
+                                            <input type="date" class="form-control" id="dataAgendamento">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="horaAgendamento" class="form-label">Hora</label>
+                                            <input type="time" class="form-control" id="horaAgendamento">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ações Rápidas -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Ações</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-outline-secondary" onclick="salvarRascunho()">
+                                            <i class="fas fa-save me-1"></i>Salvar Rascunho
+                                        </button>
+                                        <button type="button" class="btn btn-outline-info" onclick="visualizarPrevia()">
+                                            <i class="fas fa-eye me-1"></i>Pré-visualizar
+                                        </button>
+                                        <button type="button" class="btn btn-outline-warning" onclick="enviarPorEmail()">
+                                            <i class="fas fa-envelope me-1"></i>Enviar por Email
+                                        </button>
+                                        <hr>
+                                        <button type="button" class="btn btn-success" onclick="publicar()">
+                                            <i class="fas fa-paper-plane me-1"></i>Publicar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Upload de Imagem -->
+    <div class="modal fade" id="uploadImagemModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Adicionar Imagem</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadImagemForm" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="arquivoImagem" class="form-label">Selecionar Arquivo *</label>
+                            <input type="file" class="form-control" id="arquivoImagem"
+                                   accept="image/jpeg,image/jpg,image/png" required>
+                            <div class="form-text">Formatos aceitos: JPEG, PNG. Tamanho máximo: 5MB</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="altTextImagem" class="form-label">Texto Alternativo</label>
+                            <input type="text" class="form-control" id="altTextImagem"
+                                   placeholder="Descrição da imagem">
+                        </div>
+                        <div class="mb-3">
+                            <label for="tituloImagem" class="form-label">Título</label>
+                            <input type="text" class="form-control" id="tituloImagem"
+                                   placeholder="Título da imagem">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="imagemDestaque">
+                                <label class="form-check-label" for="imagemDestaque">
+                                    Definir como imagem de destaque
+                                </label>
+                            </div>
+                        </div>
+                        <div id="previewImagem" class="image-preview mb-3" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="uploadImagem()">
+                        <i class="fas fa-upload me-1"></i>Adicionar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/publicacao-editor.js"></script>
+</body>
+</html>
+
